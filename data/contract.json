@@ -7,22 +7,36 @@
     "topaz/upscale-image": {
       "model": "Topaz",
       "endpoint": "upscale_image",
+      "task_type": "asynchronous",
       "models": [
         "topaz-upscale-image"
       ],
       "fields_by_model": {
         "topaz-upscale-image": {
+          "model": {
+            "type": "string",
+            "required": true,
+            "description": "Model slug."
+          },
+          "source_image_url": {
+            "type": "string",
+            "required": true,
+            "description": "Public source image URL."
+          },
           "upscale_factor": {
+            "type": "integer",
             "enum": [
               1,
               2,
               4,
               8
             ],
-            "required": true
+            "required": true,
+            "description": "Image upscale multiplier."
           },
-          "source_image_url": {
-            "required": true
+          "callback_url": {
+            "type": "string",
+            "description": "Webhook URL for terminal Task delivery."
           }
         }
       }
@@ -30,20 +44,35 @@
     "topaz/upscale-video": {
       "model": "Topaz",
       "endpoint": "upscale_video",
+      "task_type": "asynchronous",
       "models": [
         "topaz-upscale-video"
       ],
       "fields_by_model": {
         "topaz-upscale-video": {
+          "model": {
+            "type": "string",
+            "required": true,
+            "description": "Model slug."
+          },
+          "source_video_url": {
+            "type": "string",
+            "required": true,
+            "description": "Public source video URL."
+          },
           "upscale_factor": {
+            "type": "integer",
             "enum": [
               1,
               2,
               4
-            ]
+            ],
+            "default": 2,
+            "description": "Video upscale multiplier."
           },
-          "source_video_url": {
-            "required": true
+          "callback_url": {
+            "type": "string",
+            "description": "Webhook URL for terminal Task delivery."
           }
         }
       }
